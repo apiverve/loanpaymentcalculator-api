@@ -26,7 +26,8 @@ class LoanpaymentcalculatorAPIClient:
     VALIDATION_RULES = {
         "loanAmount": {"type": "number", "required": True, "min": 0, "max": 1000000000000},
         "interestRate": {"type": "number", "required": True, "min": 0, "max": 100},
-        "loanTerm": {"type": "integer", "required": True, "min": 1, "max": 50},
+        "loanTerm": {"type": "integer", "required": False, "min": 1, "max": 50},
+        "loanTermMonths": {"type": "integer", "required": False, "min": 1, "max": 600},
         "downpayment": {"type": "number", "required": False, "min": 0, "default": 0},
         "extraPayment": {"type": "number", "required": False, "min": 0},
         "startDate": {"type": "string", "required": False, "format": "date"},
