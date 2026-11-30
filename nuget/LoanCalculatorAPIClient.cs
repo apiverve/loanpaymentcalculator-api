@@ -69,7 +69,8 @@ namespace APIVerve.API.LoanCalculator
         {
             { "loanAmount", new ValidationRule { Type = "number", Required = true, Min = 0, Max = 1000000000000 } },
             { "interestRate", new ValidationRule { Type = "number", Required = true, Min = 0, Max = 100 } },
-            { "loanTerm", new ValidationRule { Type = "integer", Required = true, Min = 1, Max = 50 } },
+            { "loanTerm", new ValidationRule { Type = "integer", Required = false, Min = 1, Max = 50 } },
+            { "loanTermMonths", new ValidationRule { Type = "integer", Required = false, Min = 1, Max = 600 } },
             { "downpayment", new ValidationRule { Type = "number", Required = false, Min = 0 } },
             { "extraPayment", new ValidationRule { Type = "number", Required = false, Min = 0 } },
             { "startDate", new ValidationRule { Type = "string", Required = false, Format = "date" } },

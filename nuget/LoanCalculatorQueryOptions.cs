@@ -23,10 +23,16 @@ namespace APIVerve.API.LoanCalculator
         public double InterestRate { get; set; }
 
         /// <summary>
-        /// The loan term in years
+        /// The loan term in whole years (e.g. 5 or 30). For terms quoted in months, send loanTermMonths instead
         /// </summary>
         [JsonProperty("loanTerm")]
-        public int LoanTerm { get; set; }
+        public int? LoanTerm { get; set; }
+
+        /// <summary>
+        /// The loan term in months (e.g. 36, 60, 72, 75). Overrides loanTerm; use it for auto and personal loans quoted in months, including terms that are not whole years such as 18 or 30
+        /// </summary>
+        [JsonProperty("loanTermMonths")]
+        public int? LoanTermMonths { get; set; }
 
         /// <summary>
         /// Amount paid up front, subtracted from the loan amount before interest is applied
