@@ -4,11 +4,11 @@ info:
   description: >-
     Loan Calculator is a payment calculation API that computes monthly loan
     payments, total interest, and overall loan costs based on principal, annual
-    interest rate, and term length. Include an optional down payment to
-    determine adjusted financing balances and interest ratios. On paid plans,
-    optional inputs add an extra-payment payoff plan with months and interest
-    saved, payoff dates from a start date, biweekly or weekly payment figures,
-    and an APR that includes upfront fees.
+    interest rate, and term length in years or months. Include an optional down
+    payment to determine adjusted financing balances and interest ratios. On
+    paid plans, optional inputs add an extra-payment payoff plan with months and
+    interest saved, payoff dates from a start date, biweekly or weekly payment
+    figures, and an APR that includes upfront fees.
   termsOfService: https://apiverve.com/terms/
   contact:
     name: APIVerve Support
@@ -131,7 +131,16 @@ paths:
                   description: The interest rate (percentage)
                 loanTerm:
                   type: integer
-                  description: The loan term in years
+                  description: >-
+                    The loan term in whole years (e.g. 5 or 30). For terms
+                    quoted in months, send loanTermMonths instead
+                loanTermMonths:
+                  type: integer
+                  description: >-
+                    The loan term in months (e.g. 36, 60, 72, 75). Overrides
+                    loanTerm; use it for auto and personal loans quoted in
+                    months, including terms that are not whole years such as 18
+                    or 30
                 downpayment:
                   type: number
                   description: >-
@@ -162,7 +171,6 @@ paths:
               required:
                 - loanAmount
                 - interestRate
-                - loanTerm
 components:
   securitySchemes:
     api_key:
