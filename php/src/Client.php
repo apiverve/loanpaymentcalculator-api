@@ -36,7 +36,8 @@ class Client
     private const VALIDATION_RULES = [
         'loanAmount' => ['type' => 'number', 'required' => true, 'min' => 0, 'max' => 1000000000000],
         'interestRate' => ['type' => 'number', 'required' => true, 'min' => 0, 'max' => 100],
-        'loanTerm' => ['type' => 'integer', 'required' => true, 'min' => 1, 'max' => 50],
+        'loanTerm' => ['type' => 'integer', 'required' => false, 'min' => 1, 'max' => 50],
+        'loanTermMonths' => ['type' => 'integer', 'required' => false, 'min' => 1, 'max' => 600],
         'downpayment' => ['type' => 'number', 'required' => false, 'min' => 0],
         'extraPayment' => ['type' => 'number', 'required' => false, 'min' => 0],
         'startDate' => ['type' => 'string', 'required' => false, 'format' => 'date'],
