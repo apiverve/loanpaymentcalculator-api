@@ -51,7 +51,8 @@ final _formatPatterns = {
 /// Parameters:
 /// * [loanAmount] (required) - The loan amount (0 to 1,000,000,000,000) [min: 0, max: 1000000000000]
 /// * [interestRate] (required) - The interest rate (percentage) [min: 0, max: 100]
-/// * [loanTerm] (required) - The loan term in years [min: 1, max: 50]
+/// * [loanTerm] - The loan term in whole years (e.g. 5 or 30). For terms quoted in months, send loanTermMonths instead [min: 1, max: 50]
+/// * [loanTermMonths] - The loan term in months (e.g. 36, 60, 72, 75). Overrides loanTerm; use it for auto and personal loans quoted in months, including terms that are not whole years such as 18 or 30 [min: 1, max: 600]
 /// * [downpayment] - Amount paid up front, subtracted from the loan amount before interest is applied [min: 0]
 /// * [extraPayment] - Extra principal paid every month. Adds an extra_payment block with the early payoff month, months saved and interest saved [min: 0]
 /// * [startDate] - Loan start date (YYYY-MM-DD), with the first payment one month later. Adds the payoff date [format: date]
@@ -66,7 +67,8 @@ class LoanpaymentcalculatorClient {
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'loanAmount': ValidationRule(type: 'number', required: true, min: 0, max: 1000000000000),
     'interestRate': ValidationRule(type: 'number', required: true, min: 0, max: 100),
-    'loanTerm': ValidationRule(type: 'integer', required: true, min: 1, max: 50),
+    'loanTerm': ValidationRule(type: 'integer', required: false, min: 1, max: 50),
+    'loanTermMonths': ValidationRule(type: 'integer', required: false, min: 1, max: 600),
     'downpayment': ValidationRule(type: 'number', required: false, min: 0),
     'extraPayment': ValidationRule(type: 'number', required: false, min: 0),
     'startDate': ValidationRule(type: 'string', required: false, format: 'date'),

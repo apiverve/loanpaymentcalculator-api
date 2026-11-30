@@ -241,7 +241,7 @@ class LoanpaymentcalculatorDataPaymentFrequency {
 class LoanpaymentcalculatorRequest {
   num loanAmount;
   num interestRate;
-  num loanTerm;
+  num? loanTerm;
   num? extraPayment;
   String? startDate;
   String? paymentFrequency;
@@ -250,7 +250,7 @@ class LoanpaymentcalculatorRequest {
   LoanpaymentcalculatorRequest({
     required this.loanAmount,
     required this.interestRate,
-    required this.loanTerm,
+    this.loanTerm,
     this.extraPayment,
     this.startDate,
     this.paymentFrequency,
@@ -260,7 +260,7 @@ class LoanpaymentcalculatorRequest {
   Map<String, dynamic> toJson() => {
       'loanAmount': loanAmount,
       'interestRate': interestRate,
-      'loanTerm': loanTerm,
+      if (loanTerm != null) 'loanTerm': loanTerm,
       if (extraPayment != null) 'extraPayment': extraPayment,
       if (startDate != null) 'startDate': startDate,
       if (paymentFrequency != null) 'paymentFrequency': paymentFrequency,
